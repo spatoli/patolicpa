@@ -64,7 +64,7 @@ const FORMS = {
   '/submit/business': {
     name: 'New Business Client',
     fields: [
-      ['Entity type', choice('entry.1060108075', ['Corporation', 'S-Corp', 'Partnership', 'LLC', 'Sole Proprietorship', 'Unsure'], true)],
+      ['Entity type', choice('entry.1060108075', ['Corporation', 'S-Corp', 'Partnership', 'LLC', 'Sole Proprietorship', 'Nonprofit', 'Unsure'], true)],
       ['Partnership type', choice('entry.1545952302', ['General Partnership', 'Limited Partnership', 'Limited Liability Partnership', 'Limited Liability Company', 'Foreign Partnership', 'Other'])],
       ['Business name', text('entry.564355504', true)],
       ['DBA', text('entry.240377413')],
@@ -75,7 +75,7 @@ const FORMS = {
       ['ZIP', text('entry.521316135')],
       ['Phone', text('entry.1291336900', true)],
       ['Email', text('entry.792393476', true)],
-      ['Services requested', checkboxes('entry.1338849861', ['Tax', 'Accounting Services / Bookkeeping', 'Consulting / Advisory'], true)],
+      ['Services requested', checkboxes('entry.1338849861', ['Audit or Review', 'Accounting', 'Tax', 'Accounting Services / Bookkeeping', 'Consulting / Advisory'], true)],
       ['Additional details', longText('entry.1411316858')],
     ],
   },
