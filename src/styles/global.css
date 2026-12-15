@@ -741,18 +741,26 @@ h1,
 
 /* ---------------------------------------------------------------- Services detail */
 
-.service-block + .service-block {
-  margin-top: clamp(2.75rem, 6vw, 4.5rem);
-  padding-top: clamp(2.75rem, 6vw, 4.5rem);
-  border-top: 1px solid var(--line);
+.service-card {
+  padding: 2.25rem 1.9rem;
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-top: 3px solid var(--warm);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow);
 }
 
-.service-block h2 {
-  font-size: clamp(1.5rem, 3vw, 2rem);
+.service-card h2 {
+  font-size: 1.6rem;
 }
 
-.service-block > .split-copy > p {
-  margin-top: 1rem;
+.service-card > p {
+  margin-top: 0.9rem;
+}
+
+.service-note {
+  margin: 2rem auto 0;
+  text-align: center;
 }
 
 .service-list {
@@ -777,23 +785,6 @@ h1,
   height: 7px;
   background: var(--warm);
   border-radius: 50%;
-}
-
-.service-figure {
-  display: grid;
-  place-items: center;
-  min-height: 220px;
-  padding: 2rem;
-  background: var(--cream);
-  border: 1px solid var(--line);
-  border-radius: var(--radius-sm);
-  text-align: center;
-}
-
-.service-figure span {
-  font-family: var(--font-display);
-  font-size: 3.4rem;
-  color: var(--forest-light);
 }
 
 /* ---------------------------------------------------------------- Profiles */

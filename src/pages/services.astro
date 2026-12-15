@@ -5,7 +5,6 @@ import CtaBand from '../components/CtaBand.astro';
 const services = [
   {
     id: 'audit',
-    mark: 'I',
     title: 'Audit & Assurance',
     desc: 'Independent reports on your financial statements for the boards, lenders, donors, and regulators who rely on them.',
     items: [
@@ -14,11 +13,9 @@ const services = [
       'Nonprofit organizations',
       'Privately held companies',
     ],
-    note: 'An audit or review requires us to be independent of your organization, so we confirm that first. It can limit the other services we provide to you.',
   },
   {
     id: 'accounting',
-    mark: 'II',
     title: 'Accounting',
     desc: 'Accurate books and useful reports that let you spend less time sorting transactions and more time running the organization.',
     items: [
@@ -31,7 +28,6 @@ const services = [
   },
   {
     id: 'tax',
-    mark: 'III',
     title: 'Tax',
     desc: 'Federal and state returns for individuals, businesses, and nonprofits, paired with planning that keeps the whole year in view.',
     items: [
@@ -65,25 +61,23 @@ const services = [
 
   <section class="section">
     <div class="container">
-      {
-        services.map((service, index) => (
-          <article id={service.id} class={`service-block split ${index % 2 === 1 ? 'split-reverse' : ''}`}>
-            <div class="split-copy">
+      <div class="card-grid service-grid">
+        {
+          services.map((service) => (
+            <article id={service.id} class="service-card">
               <h2>{service.title}</h2>
               <p>{service.desc}</p>
               <ul class="service-list">
                 {service.items.map((item) => <li>{item}</li>)}
               </ul>
-              {service.note && <p class="small-note">{service.note}</p>}
-            </div>
-            <div class="split-media">
-              <div class="service-figure" aria-hidden="true">
-                <span>{service.mark}</span>
-              </div>
-            </div>
-          </article>
-        ))
-      }
+            </article>
+          ))
+        }
+      </div>
+      <p class="small-note service-note">
+        An audit or review requires us to be independent of your organization, so
+        we confirm that first. It can limit the other services we provide to you.
+      </p>
     </div>
   </section>
 
