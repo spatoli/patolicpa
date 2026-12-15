@@ -118,8 +118,8 @@ const socialImageURL = new URL('/images/social-preview-v2.jpg', Astro.site);
             <img src="/images/logo-dark.webp" alt="Patoli CPA: Audit, Accounting, Tax" width="1028" height="210" />
           </a>
           <div class="header-action">
-            <a href="/new-client/" class="btn btn-sm btn-new-client" aria-current={newClientCurrent}>New Client</a>
-            <a href="/contact/" class="btn btn-sm">Contact Us</a>
+            <a href="/new-client/" class="btn btn-sm" aria-current={newClientCurrent}>New Client</a>
+            <a href="/contact/" class="btn btn-sm btn-outline">Contact Us</a>
           </div>
           <a href="tel:+16309995270" class="header-call" aria-label="Call 630-999-5270">
             <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -150,7 +150,7 @@ const socialImageURL = new URL('/images/social-preview-v2.jpg', Astro.site);
               </a>
             ))
           }
-          <a href="tel:+16309995270" class="nav-contact-mobile">Call 630-999-5270</a>
+          <a href="tel:+16309995270" class="nav-contact-mobile nav-contact-mobile-secondary">Call 630-999-5270</a>
           <a href="/contact/" class="nav-contact-mobile nav-contact-mobile-secondary">Contact Us</a>
         </nav>
       </div>

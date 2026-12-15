@@ -164,17 +164,6 @@ h4 {
   border-color: var(--warm-dark);
 }
 
-.btn-new-client {
-  color: var(--white);
-  background: var(--warm-dark);
-  border-color: var(--warm-dark);
-}
-
-.btn-new-client:hover {
-  background: #8f4e28;
-  border-color: #8f4e28;
-}
-
 .btn-outline {
   color: var(--forest);
   background: transparent;
@@ -1579,8 +1568,8 @@ h1,
     margin: 1rem 0 0.4rem;
     padding: 1rem;
     text-align: center;
-    color: var(--white);
-    background: var(--warm-dark);
+    color: var(--cream);
+    background: var(--forest);
     border-bottom: none;
     border-radius: var(--radius-sm);
     font-size: 0.84rem;
