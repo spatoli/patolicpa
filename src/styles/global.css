@@ -750,7 +750,8 @@ h1,
   box-shadow: var(--shadow);
 }
 
-.service-card h2 {
+.service-card h2,
+.service-card h3 {
   font-size: 1.6rem;
 }
 
