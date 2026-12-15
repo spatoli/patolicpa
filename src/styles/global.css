@@ -1245,6 +1245,12 @@ h1,
   transition: opacity 300ms ease, transform 320ms ease;
 }
 
+/* .contact-form sets display: grid, which would otherwise beat the hidden
+   attribute and leave the sent form's full height as blank space. */
+.contact-form[hidden] {
+  display: none;
+}
+
 .intake-form.is-hidden {
   opacity: 0;
   transform: translateY(-6px);

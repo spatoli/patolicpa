@@ -390,6 +390,13 @@ const servicesOptions = ['Audit or Review', 'Accounting', 'Tax', 'Other'];
       }
     }
 
+    function scrollToBlock(block: HTMLElement) {
+      const headerHeight =
+        document.querySelector('.site-header')?.getBoundingClientRect().height ?? 0;
+      const top = block.getBoundingClientRect().top + window.scrollY - headerHeight - 24;
+      window.scrollTo({ top, behavior: reduceMotionQuery.matches ? 'auto' : 'smooth' });
+    }
+
     switchButtons.forEach((btn) => {
       btn.addEventListener('click', () => {
         const targetId = btn.getAttribute('aria-controls');
@@ -411,23 +418,7 @@ const servicesOptions = ['Audit or Review', 'Accounting', 'Tax', 'Other'];
           renderTurnstile(target);
           // Scroll to the top of the block, not into the still-expanding
           // form, so the visitor starts at the first field.
-          window.setTimeout(
-            () => {
-              const headerHeight =
-                document.querySelector('.site-header')?.getBoundingClientRect()
-                  .height ?? 0;
-              const top =
-                target.getBoundingClientRect().top +
-                window.scrollY -
-                headerHeight -
-                24;
-              window.scrollTo({
-                top,
-                behavior: reduceMotionQuery.matches ? 'auto' : 'smooth',
-              });
-            },
-            reduceMotionQuery.matches ? 0 : 60,
-          );
+          window.setTimeout(() => scrollToBlock(target), reduceMotionQuery.matches ? 0 : 60);
         }
       });
     });
@@ -508,6 +499,9 @@ const servicesOptions = ['Audit or Review', 'Accounting', 'Tax', 'Other'];
                 success.hidden = false;
                 requestAnimationFrame(() => success.classList.add('is-drawn'));
               }
+              // The page just got much shorter, so bring the message into view.
+              const block = form.closest<HTMLElement>('.intake-block');
+              if (block) scrollToBlock(block);
             },
             reduceMotionQuery.matches ? 0 : 320,
           );
