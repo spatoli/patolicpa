@@ -10,7 +10,7 @@ interface Props {
 
 const {
   title,
-  description = 'Patoli & Associates, CPA provides thoughtful tax, accounting, and advisory support for individuals and small businesses.',
+  description = 'Patoli CPA provides thoughtful tax, accounting, and advisory support for individuals and small businesses.',
   socialTitle = title,
   socialDescription = description,
 } = Astro.props;
@@ -27,7 +27,7 @@ const navItems = [
 const businessSchema = {
   '@context': 'https://schema.org',
   '@type': 'AccountingService',
-  name: 'Patoli & Associates, CPA',
+  name: 'Patoli CPA',
   url: 'https://patolicpa.com/',
   telephone: '+1-630-999-5270',
   email: 'info@patolicpa.com',
@@ -36,7 +36,7 @@ const businessSchema = {
     streetAddress: '640 S Washington St, Suite 212',
     addressLocality: 'Naperville',
     addressRegion: 'IL',
-    postalCode: '60563',
+    postalCode: '60540',
     addressCountry: 'US',
   },
   openingHoursSpecification: {
@@ -78,7 +78,7 @@ const socialImageURL = new URL('/images/social-preview-v2.jpg', Astro.site);
     <meta name="theme-color" content="#153b35" />
     <meta name="apple-mobile-web-app-title" content="Patoli & Assoc." />
     <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="Patoli & Associates, CPA" />
+    <meta property="og:site_name" content="Patoli CPA" />
     <meta property="og:locale" content="en_US" />
     <meta property="og:title" content={socialTitle} />
     <meta property="og:description" content={socialDescription} />
@@ -88,12 +88,12 @@ const socialImageURL = new URL('/images/social-preview-v2.jpg', Astro.site);
     <meta property="og:image:type" content="image/jpeg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Patoli & Associates, CPA, offering tax preparation, bookkeeping, accounting, and business advisory services." />
+    <meta property="og:image:alt" content="Patoli CPA, offering tax preparation, bookkeeping, accounting, and business advisory services." />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={socialTitle} />
     <meta name="twitter:description" content={socialDescription} />
     <meta name="twitter:image" content={socialImageURL} />
-    <meta name="twitter:image:alt" content="Patoli & Associates, CPA, offering tax preparation, bookkeeping, accounting, and business advisory services." />
+    <meta name="twitter:image:alt" content="Patoli CPA, offering tax preparation, bookkeeping, accounting, and business advisory services." />
     <script type="application/ld+json" set:html={JSON.stringify(businessSchema)} />
     <title>{title}</title>
   </head>
@@ -114,7 +114,7 @@ const socialImageURL = new URL('/images/social-preview-v2.jpg', Astro.site);
       <div class="header-main">
         <div class="container header-main-inner">
           <div class="header-spacer" aria-hidden="true"></div>
-          <a href="/" class="brand" aria-label="Patoli & Associates, CPA home">
+          <a href="/" class="brand" aria-label="Patoli CPA home">
             <span class="brand-mark" aria-hidden="true">
               <svg viewBox="13 11 42 42" role="img">
                 <path d="M19 47V17h17c8.2 0 13 4.5 13 11s-4.8 11-13 11h-9" />
@@ -122,8 +122,8 @@ const socialImageURL = new URL('/images/social-preview-v2.jpg', Astro.site);
               </svg>
             </span>
             <span class="brand-type">
-              <strong>Patoli &amp; Associates, CPA</strong>
-              <small>Tax &middot; Accounting &middot; Advisory</small>
+              <strong>Patoli CPA</strong>
+              <small>Audit &middot; Accounting &middot; Tax</small>
             </span>
           </a>
           <div class="header-action">
@@ -170,22 +170,22 @@ const socialImageURL = new URL('/images/social-preview-v2.jpg', Astro.site);
     <footer class="site-footer">
       <div class="container footer-grid">
         <div class="footer-col">
-          <a href="/" class="brand brand-light" aria-label="Patoli & Associates, CPA home">
+          <a href="/" class="brand brand-light" aria-label="Patoli CPA home">
             <span class="brand-mark" aria-hidden="true">
               <svg viewBox="13 11 42 42">
                 <path d="M19 47V17h17c8.2 0 13 4.5 13 11s-4.8 11-13 11h-9" />
                 <path class="brand-accent" d="M27 24.5h9c3.8 0 5.8 1.3 5.8 3.5s-2 3.5-5.8 3.5h-9" />
               </svg>
             </span>
-            <span class="brand-type"><strong>Patoli &amp; Associates, CPA</strong><small>Tax &middot; Accounting &middot; Advisory</small></span>
+            <span class="brand-type"><strong>Patoli CPA</strong><small>Audit &middot; Accounting &middot; Tax</small></span>
           </a>
           <p class="footer-label">Contact Us</p>
           <p><a href="tel:+16309995270" class="footer-email">630-999-5270</a></p>
           <p><a href="mailto:info@patolicpa.com" class="footer-email">info@patolicpa.com</a></p>
           <address class="footer-address">
-            <a href="https://www.google.com/maps/search/?api=1&amp;query=640+S+Washington+St+Suite+212+Naperville+IL+60563" target="_blank" rel="noopener">
+            <a href="https://www.google.com/maps/search/?api=1&amp;query=640+S+Washington+St+Suite+212+Naperville+IL+60540" target="_blank" rel="noopener">
               640 S Washington St, Suite 212<br />
-              Naperville, IL 60563
+              Naperville, IL 60540
             </a>
           </address>
         </div>
@@ -213,7 +213,7 @@ const socialImageURL = new URL('/images/social-preview-v2.jpg', Astro.site);
         </div>
       </div>
       <div class="container footer-bottom">
-        <span>&copy; {new Date().getFullYear()} Patoli &amp; Associates, CPA. All rights reserved.</span>
+        <span>&copy; {new Date().getFullYear()} Patoli CPA. All rights reserved.</span>
         <span>Independent private practice</span>
       </div>
     </footer>
