@@ -18,7 +18,6 @@ const {
 const navItems = [
   { href: '/', label: 'Home' },
   { href: '/services/', label: 'Services' },
-  { href: '/new-client/', label: 'New Client' },
   { href: '/resources/', label: 'Resources' },
   { href: '/about/', label: 'About' },
   { href: '/book/', label: 'Book an Appointment' },
@@ -48,6 +47,7 @@ const businessSchema = {
 };
 
 const currentPath = Astro.url.pathname;
+const newClientCurrent = currentPath.startsWith('/new-client') ? 'page' : undefined;
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 const socialImageURL = new URL('/images/social-preview-v2.jpg', Astro.site);
 ---
@@ -118,6 +118,7 @@ const socialImageURL = new URL('/images/social-preview-v2.jpg', Astro.site);
             <img src="/images/logo-dark.webp" alt="Patoli CPA: Audit, Accounting, Tax" width="1028" height="210" />
           </a>
           <div class="header-action">
+            <a href="/new-client/" class="btn btn-sm btn-new-client" aria-current={newClientCurrent}>New Client</a>
             <a href="/contact/" class="btn btn-sm">Contact Us</a>
           </div>
           <a href="tel:+16309995270" class="header-call" aria-label="Call 630-999-5270">
@@ -133,6 +134,7 @@ const socialImageURL = new URL('/images/social-preview-v2.jpg', Astro.site);
 
       <div class="header-nav-row">
         <nav id="site-nav" class="site-nav container" aria-label="Main navigation">
+          <a href="/new-client/" class="nav-new-client" aria-current={newClientCurrent}>New Client</a>
           {
             navItems.map((item) => (
               <a

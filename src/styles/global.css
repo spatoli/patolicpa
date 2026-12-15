@@ -164,6 +164,17 @@ h4 {
   border-color: var(--warm-dark);
 }
 
+.btn-new-client {
+  color: var(--white);
+  background: var(--warm-dark);
+  border-color: var(--warm-dark);
+}
+
+.btn-new-client:hover {
+  background: #8f4e28;
+  border-color: #8f4e28;
+}
+
 .btn-outline {
   color: var(--forest);
   background: transparent;
@@ -267,6 +278,11 @@ h4 {
 .header-action {
   display: flex;
   justify-content: flex-end;
+  gap: 0.6rem;
+}
+
+.header-action .btn {
+  white-space: nowrap;
 }
 
 .brand {
@@ -318,6 +334,7 @@ h4 {
   border-bottom-color: var(--warm);
 }
 
+.nav-new-client,
 .nav-contact-mobile,
 .call-fab,
 .header-call,
@@ -1459,6 +1476,17 @@ h1,
 
 /* ---------------------------------------------------------------- Responsive */
 
+/* Two header buttons need the room, so the logo moves to the left edge. */
+@media (min-width: 801px) and (max-width: 940px) {
+  .header-main-inner {
+    grid-template-columns: auto 1fr;
+  }
+
+  .header-spacer {
+    display: none;
+  }
+}
+
 @media (max-width: 1000px) {
   .link-grid {
     grid-template-columns: repeat(2, 1fr);
@@ -1542,6 +1570,20 @@ h1,
   .site-nav > a:hover,
   .site-nav > a[aria-current='page'] {
     border-bottom-color: rgba(21, 59, 53, 0.1);
+  }
+
+  .site-nav > .nav-new-client,
+  .site-nav > .nav-new-client:hover,
+  .site-nav > .nav-new-client[aria-current='page'] {
+    display: block;
+    margin: 1rem 0 0.4rem;
+    padding: 1rem;
+    text-align: center;
+    color: var(--white);
+    background: var(--warm-dark);
+    border-bottom: none;
+    border-radius: var(--radius-sm);
+    font-size: 0.84rem;
   }
 
   .site-nav > .nav-contact-mobile {
