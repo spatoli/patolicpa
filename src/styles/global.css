@@ -652,14 +652,9 @@ h1,
   text-align: center;
   gap: 1rem;
   padding: 2.25rem 1.75rem;
-  background: var(--white);
-  border: 1px solid var(--line);
+  background: var(--cream);
+  border-top: 3px solid var(--warm);
   border-radius: var(--radius-sm);
-  box-shadow: var(--shadow);
-}
-
-.section-cream .info-card {
-  background: var(--white);
 }
 
 .info-card h3 {
@@ -743,11 +738,9 @@ h1,
 
 .service-card {
   padding: 2.25rem 1.9rem;
-  background: var(--white);
-  border: 1px solid var(--line);
+  background: var(--cream);
   border-top: 3px solid var(--warm);
   border-radius: var(--radius-sm);
-  box-shadow: var(--shadow);
 }
 
 .service-card h2,
