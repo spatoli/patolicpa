@@ -75,7 +75,7 @@ const FORMS = {
       ['ZIP', text('entry.521316135')],
       ['Phone', text('entry.1291336900', true)],
       ['Email', text('entry.792393476', true)],
-      ['Services requested', checkboxes('entry.1338849861', ['Audit or Review', 'Accounting', 'Tax', 'Accounting Services / Bookkeeping', 'Consulting / Advisory'], true)],
+      ['Services requested', checkboxes('entry.1338849861', ['Audit or Review', 'Accounting', 'Tax', 'Other', 'Accounting Services / Bookkeeping', 'Consulting / Advisory'], true)],
       ['Additional details', longText('entry.1411316858')],
     ],
   },
