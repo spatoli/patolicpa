@@ -1,12 +1,13 @@
 /**
- * Turnstile-verified proxy between the patolicpa.com forms and Google Forms.
+ * Turnstile-verified proxy between the patolicpa.com forms and the firm's
+ * own form receiver (form-receiver.gs), which logs and emails each submission.
  *
  * Routes (all POST, multipart or urlencoded form bodies):
  *   /submit             contact form
  *   /submit/individual  new individual client intake
  *   /submit/business    new business client intake
  *
- * Secret binding required: TURNSTILE_SECRET
+ * Secret bindings required: TURNSTILE_SECRET, FORM_ENDPOINT (receiver web app URL)
  */
 
 const ALLOWED_ORIGINS = [
@@ -29,53 +30,53 @@ const checkboxes = (key, options, required = false) => ({ key, required, type: '
 
 const FORMS = {
   '/submit': {
-    url: 'https://docs.google.com/forms/d/e/1FAIpQLScfin0H4ZWmLHbp0PTLj9Hx8dJ31cAuz6gx_gmZkN5yGYabEQ/formResponse',
+    name: 'Contact',
     fields: [
-      text('entry.807866370', true), // name
-      text('entry.837588410', true), // email
-      text('entry.435000044'), // phone (optional)
-      longText('entry.603333347', true), // message
+      ['Name', text('entry.807866370', true)],
+      ['Email', text('entry.837588410', true)],
+      ['Phone', text('entry.435000044')],
+      ['Message', longText('entry.603333347', true)],
     ],
   },
   '/submit/individual': {
-    url: 'https://docs.google.com/forms/d/e/1FAIpQLSdH35AtSs_rbUDks822PbzfWLrOTFIXB6STAvbc4eC50iEj7Q/formResponse',
+    name: 'New Individual Client',
     fields: [
-      choice('entry.34271753', ['Single', 'Married filing jointly', 'Married filing separately', 'Head of Household', 'Qualifying Surviving Spouse', 'Unsure'], true),
-      choice('entry.899960226', ['Yes, I need to file in more than one state']),
-      text('entry.1188523742', true), // taxpayer name
-      date('entry.520230671', true), // taxpayer DOB
-      text('entry.415572170', true), // taxpayer occupation
-      text('entry.1428231473'), // spouse name
-      date('entry.1177470525'), // spouse DOB
-      text('entry.1119238828'), // spouse occupation
-      text('entry.1081073742', true), // address
-      text('entry.591580004', true), // city
-      text('entry.1950372971'), // state
-      text('entry.1985439352'), // zip
-      text('entry.1304892919', true), // taxpayer phone
-      text('entry.255512335', true), // taxpayer email
-      text('entry.1163791718'), // spouse phone
-      text('entry.540594178'), // spouse email
-      choice('entry.1148722232', ['0', '1', '2', '3', '4+'], true),
-      longText('entry.1172336037'), // notes
+      ['Filing status', choice('entry.34271753', ['Single', 'Married filing jointly', 'Married filing separately', 'Head of Household', 'Qualifying Surviving Spouse', 'Unsure'], true)],
+      ['More than one state', choice('entry.899960226', ['Yes, I need to file in more than one state'])],
+      ['Taxpayer name', text('entry.1188523742', true)],
+      ['Taxpayer date of birth', date('entry.520230671', true)],
+      ['Taxpayer occupation', text('entry.415572170', true)],
+      ['Spouse name', text('entry.1428231473')],
+      ['Spouse date of birth', date('entry.1177470525')],
+      ['Spouse occupation', text('entry.1119238828')],
+      ['Address', text('entry.1081073742', true)],
+      ['City', text('entry.591580004', true)],
+      ['State', text('entry.1950372971')],
+      ['ZIP', text('entry.1985439352')],
+      ['Taxpayer phone', text('entry.1304892919', true)],
+      ['Taxpayer email', text('entry.255512335', true)],
+      ['Spouse phone', text('entry.1163791718')],
+      ['Spouse email', text('entry.540594178')],
+      ['Dependents', choice('entry.1148722232', ['0', '1', '2', '3', '4+'], true)],
+      ['Notes', longText('entry.1172336037')],
     ],
   },
   '/submit/business': {
-    url: 'https://docs.google.com/forms/d/e/1FAIpQLSd0sYT47TX17l4myDK7MmsD5rcxSXGFNz38DQiKjo58VkjYcw/formResponse',
+    name: 'New Business Client',
     fields: [
-      choice('entry.1060108075', ['Corporation', 'S-Corp', 'Partnership', 'LLC', 'Sole Proprietorship', 'Unsure'], true),
-      choice('entry.1545952302', ['General Partnership', 'Limited Partnership', 'Limited Liability Partnership', 'Limited Liability Company', 'Foreign Partnership', 'Other']),
-      text('entry.564355504', true), // business name
-      text('entry.240377413'), // DBA
-      text('entry.1758505165', true), // primary contact
-      text('entry.948455584', true), // address
-      text('entry.444002907', true), // city
-      text('entry.1846349346'), // state
-      text('entry.521316135'), // zip
-      text('entry.1291336900', true), // phone
-      text('entry.792393476', true), // email
-      checkboxes('entry.1338849861', ['Tax', 'Accounting Services / Bookkeeping', 'Consulting / Advisory'], true),
-      longText('entry.1411316858'), // additional details
+      ['Entity type', choice('entry.1060108075', ['Corporation', 'S-Corp', 'Partnership', 'LLC', 'Sole Proprietorship', 'Unsure'], true)],
+      ['Partnership type', choice('entry.1545952302', ['General Partnership', 'Limited Partnership', 'Limited Liability Partnership', 'Limited Liability Company', 'Foreign Partnership', 'Other'])],
+      ['Business name', text('entry.564355504', true)],
+      ['DBA', text('entry.240377413')],
+      ['Primary contact', text('entry.1758505165', true)],
+      ['Address', text('entry.948455584', true)],
+      ['City', text('entry.444002907', true)],
+      ['State', text('entry.1846349346')],
+      ['ZIP', text('entry.521316135')],
+      ['Phone', text('entry.1291336900', true)],
+      ['Email', text('entry.792393476', true)],
+      ['Services requested', checkboxes('entry.1338849861', ['Tax', 'Accounting Services / Bookkeeping', 'Consulting / Advisory'], true)],
+      ['Additional details', longText('entry.1411316858')],
     ],
   },
 };
@@ -112,50 +113,27 @@ function field(formData, name) {
 }
 
 /**
- * Validate one submitted field against its spec and write it into the
- * Google Forms body. Returns false when the value is invalid.
+ * Validate one submitted field against its spec. Returns its text (empty for
+ * a blank optional field), or null when the value is invalid.
  */
-function applyField(spec, formData, body) {
+function readField(spec, formData) {
   if (spec.type === 'checkboxes') {
     const values = formData
       .getAll(spec.key)
       .filter((v) => typeof v === 'string')
       .map((v) => v.trim())
       .filter(Boolean);
-    if (values.length === 0) return !spec.required;
-    if (!values.every((v) => spec.options.includes(v))) return false;
-    for (const v of values) body.append(spec.key, v);
-    return true;
+    if (values.length === 0) return spec.required ? null : '';
+    return values.every((v) => spec.options.includes(v)) ? values.join(', ') : null;
   }
 
   const value = field(formData, spec.key);
+  if (!value) return spec.required ? null : '';
 
-  if (!value) return !spec.required;
-
-  if (spec.type === 'text') {
-    if (value.length > spec.max) return false;
-    body.set(spec.key, value);
-    return true;
-  }
-
-  if (spec.type === 'choice') {
-    if (!spec.options.includes(value)) return false;
-    body.set(spec.key, value);
-    return true;
-  }
-
-  if (spec.type === 'date') {
-    // Native <input type="date"> submits YYYY-MM-DD; Google Forms wants the
-    // parts as separate year/month/day fields.
-    const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(value);
-    if (!match) return false;
-    body.set(`${spec.key}_year`, match[1]);
-    body.set(`${spec.key}_month`, String(Number(match[2])));
-    body.set(`${spec.key}_day`, String(Number(match[3])));
-    return true;
-  }
-
-  return false;
+  if (spec.type === 'text') return value.length <= spec.max ? value : null;
+  if (spec.type === 'choice') return spec.options.includes(value) ? value : null;
+  if (spec.type === 'date') return /^\d{4}-\d{2}-\d{2}$/.test(value) ? value : null;
+  return null;
 }
 
 export default {
@@ -220,28 +198,27 @@ export default {
       return json(request, 403, { ok: false, error: 'verification_failed' });
     }
 
-    const forwardBody = new URLSearchParams();
-    for (const spec of form.fields) {
-      if (!applyField(spec, formData, forwardBody)) {
+    const fields = [];
+    for (const [label, spec] of form.fields) {
+      const value = readField(spec, formData);
+      if (value === null) {
         return json(request, 400, { ok: false, error: 'invalid_input' });
       }
+      fields.push([label, value]);
     }
 
-    let upstream;
+    // The receiver replies through a redirect, which fetch follows. Only its
+    // own "ok" counts: an error page can also come back with status 200.
     try {
-      upstream = await fetch(form.url, {
+      const res = await fetch(env.FORM_ENDPOINT, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-        body: forwardBody,
-        // Google answers with a redirect on some form configurations; treat it
-        // as a completed submission rather than following it.
-        redirect: 'manual',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ form: form.name, fields }),
       });
-    } catch {
-      return json(request, 502, { ok: false, error: 'upstream_error' });
-    }
-
-    if (upstream.status < 200 || upstream.status >= 400) {
+      const result = await res.json();
+      if (result.ok !== true) throw new Error('receiver rejected submission');
+    } catch (err) {
+      console.error(err);
       return json(request, 502, { ok: false, error: 'upstream_error' });
     }
 
