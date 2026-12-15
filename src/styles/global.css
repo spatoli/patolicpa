@@ -534,7 +534,12 @@ h1,
   letter-spacing: 0.24em;
   text-transform: uppercase;
   color: #e9c1a2;
-  max-width: 40ch;
+  max-width: none;
+}
+
+/* Break between the two phrases, never inside one. */
+.hero-tagline span {
+  display: inline-block;
 }
 
 .hero-subline {
