@@ -10,7 +10,7 @@ interface Props {
 
 const {
   title,
-  description = 'Patoli CPA provides thoughtful tax, accounting, and advisory support for individuals and small businesses.',
+  description = 'Patoli CPA provides audit, accounting, and tax services for businesses, nonprofits, and individuals.',
   socialTitle = title,
   socialDescription = description,
 } = Astro.props;
@@ -88,12 +88,12 @@ const socialImageURL = new URL('/images/social-preview-v2.jpg', Astro.site);
     <meta property="og:image:type" content="image/jpeg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Patoli CPA, offering tax preparation, bookkeeping, accounting, and business advisory services." />
+    <meta property="og:image:alt" content="Patoli CPA, offering audit, accounting, and tax services." />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={socialTitle} />
     <meta name="twitter:description" content={socialDescription} />
     <meta name="twitter:image" content={socialImageURL} />
-    <meta name="twitter:image:alt" content="Patoli CPA, offering tax preparation, bookkeeping, accounting, and business advisory services." />
+    <meta name="twitter:image:alt" content="Patoli CPA, offering audit, accounting, and tax services." />
     <script type="application/ld+json" set:html={JSON.stringify(businessSchema)} />
     <title>{title}</title>
   </head>
