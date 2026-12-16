@@ -46,6 +46,14 @@ const businessSchema = {
   },
 };
 
+// Google reads the site name shown above search results from the home page.
+const siteSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  name: 'Patoli CPA',
+  url: 'https://patolicpa.com/',
+};
+
 const currentPath = Astro.url.pathname;
 const newClientCurrent = currentPath.startsWith('/new-client') ? 'page' : undefined;
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
@@ -95,6 +103,7 @@ const socialImageURL = new URL('/images/social-preview-v2.jpg', Astro.site);
     <meta name="twitter:image" content={socialImageURL} />
     <meta name="twitter:image:alt" content="Patoli CPA, offering audit, accounting, and tax services." />
     <script type="application/ld+json" set:html={JSON.stringify(businessSchema)} />
+    {currentPath === '/' && <script is:inline type="application/ld+json" set:html={JSON.stringify(siteSchema)} />}
     <title>{title}</title>
   </head>
   <body>

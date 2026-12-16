@@ -1,7 +1,7 @@
 {
   "name": "Patoli CPA",
-  "short_name": "Patoli & Assoc.",
-  "description": "Clear tax, accounting, and advisory guidance for individuals and small businesses.",
+  "short_name": "Patoli CPA",
+  "description": "Audit, accounting, and tax services for businesses, nonprofits, and individuals.",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#f4f0e7",
